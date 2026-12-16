@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Gat Negre | Carta</title>
+    <meta name="description" content="Carta digital de El Gat Negre. Cervezas, vinos, cafés, pinchos y tapas frías en Cocentaina.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lc-bg: #f3efe6;
+            --lc-card: #fbf9f4;
+            --lc-dark: #0b0b0a;
+            --lc-ink: #0b0b0a;
+            --lc-muted: #6b6862;
+            --lc-accent: #0b0b0a;
+            --lc-accent-soft: #c4e03a;
+            --lc-rule: #0b0b0a;
+            --lc-burgundy: #0b0b0a;
+        }
+
+        body {
+            background:
+                radial-gradient(1200px 600px at 50% -100px, rgba(80,80,80,0.055), transparent 60%),
+                var(--lc-bg);
+            color: var(--lc-ink);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        .font-display { font-family: 'Poppins', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .font-script  { font-family: 'Caveat Brush', cursive; font-weight: 400; letter-spacing: 0.06em; }
+        .font-body    { font-family: 'Poppins', sans-serif; }
+
+        .text-lc-dark   { color: var(--lc-ink); }
+        .text-lc-muted  { color: var(--lc-muted); }
+        .text-lc-accent { color: var(--lc-accent); }
+        .text-lc-burg   { color: var(--lc-burgundy); }
+        .bg-lc-card     { background-color: var(--lc-card); }
+        .bg-lc-dark     { background-color: var(--lc-dark); }
+        .bg-lc-bg       { background-color: var(--lc-bg); }
+        .border-lc-dark { border-color: var(--lc-dark); }
+        .border-lc-accent { border-color: var(--lc-accent); }
+
+        .paper {
+            background-color: var(--lc-card);
+            background-image:
+                radial-gradient(rgba(20,18,16,0.025) 1px, transparent 1px),
+                radial-gradient(rgba(20,18,16,0.03)  1px, transparent 1px);
+            background-size: 6px 6px, 11px 11px;
+            background-position: 0 0, 3px 3px;
+        }
+
+        .dot-leader {
+            flex: 1 1 auto;
+            margin: 0 0.5rem 0.32rem 0.5rem;
+            border-bottom: 1.5px dotted rgba(20,18,16,0.55);
+            min-width: 1.5rem;
+        }
+
+        .category-card {
+            position: relative;
+            background: var(--lc-card);
+            border: 1.5px solid var(--lc-rule);
+            box-shadow:
+                0 1px 0 rgba(20,18,16,0.04),
+                0 8px 18px -10px rgba(20,18,16,0.18);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .category-card:active { transform: scale(0.97); }
+        .category-card::before,
+        .category-card::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--lc-accent-soft), transparent);
+        }
+        .category-card::before { top: 8px; }
+        .category-card::after  { bottom: 8px; }
+
+        .fade-in { animation: fadeIn .35s ease-out both; }
+        @keyframes fadeIn { from {opacity:0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+
+        .hidden-scroll::-webkit-scrollbar { display: none; }
+
+        /* Ornament hr */
+        .ornament {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.75rem; color: var(--lc-accent); opacity: .85;
+        }
+        .ornament::before, .ornament::after {
+            content: ""; height: 1px; flex: 1; max-width: 80px;
+            background: linear-gradient(90deg, transparent, var(--lc-accent), transparent);
+        }
+
+        /* Drop cap on the section title */
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        /* Sticky header backdrop */
+        header.lc-header {
+            background:
+                linear-gradient(180deg, rgba(255,253,247,0.96) 0%, rgba(243,239,230,0.85) 100%);
+            backdrop-filter: saturate(140%) blur(6px);
+            -webkit-backdrop-filter: saturate(140%) blur(6px);
+            border-bottom: 1px solid rgba(20,18,16,0.12);
+        }
+
+        /* Modal slide */
+        #detail, #legend {
+            transform: translateY(100%);
+            transition: transform .45s cubic-bezier(.2,.7,.2,1);
+        }
+        #detail.open, #legend.open { transform: translateY(0); }
+
+        .alergeno-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid rgba(11,11,10,0.35);
+            background: rgba(11,11,10,0.06);
+            color: var(--lc-burgundy);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+        img[src="logo.svg"] { object-fit: contain; padding: 1.5rem; opacity: .15; }
+        .category-card, .dish-card { min-width: 0; overflow-wrap: anywhere; }
+        .dish-card > div { width: 100%; }
+        #btn-back, button[onclick="openLegend()"] { min-height: 44px; }
+    </style>
+</head>
+
+<body class="text-lc-dark">
+
+    <!-- HEADER ----------------------------------------------------------- -->
+    <header class="lc-header sticky top-0 z-40">
+        <div class="max-w-2xl mx-auto relative min-h-[5.5rem]">
+            <button id="btn-back" onclick="goBack()"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-xs px-3 py-1.5 rounded-full border border-lc-dark bg-white/70 hover:bg-lc-dark hover:text-white transition font-display tracking-widest uppercase">
+                ← Volver
+            </button>
+
+            <img id="header-brand" src="cabecera-gat-negre.svg" alt="El Gat Negre"
+                 class="w-full h-auto block select-none">
+        </div>
+    </header>
+
+    <!-- MAIN ------------------------------------------------------------- -->
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- Vista categorías -->
+        <section id="view-categories" class="fade-in pt-6">
+            <div class="ornament my-6">
+                <span class="font-display text-lg tracking-[0.4em] uppercase">Carta</span>
+            </div>
+
+            <p class="text-center text-lc-muted italic text-base mb-8">
+                Cerveses fresques · Picoteo · Terrassa
+            </p>
+
+            <div id="grid-categories" class="grid grid-cols-2 gap-4 sm:gap-5"></div>
+
+            <div class="ornament my-10">
+                <span class="font-display text-xs tracking-[0.5em] uppercase">· el gat negre ·</span>
+            </div>
+
+            <p class="text-[12px] text-center text-lc-muted italic px-4 leading-relaxed">
+                Productos elaborados para celíacos e indiferentes a la lactosa: <span class="font-semibold not-italic">consultar camarero</span>.<br>
+                Estos productos pueden contener sustancias alergénicas; si usted es alérgico consulte con los empleados del establecimiento.<br>
+                Tenemos a su disposición las fichas técnicas de los platos.
+            </p>
+
+            <button onclick="openLegend()"
+                class="mx-auto mt-4 block text-xs tracking-[0.2em] uppercase underline decoration-dotted text-lc-accent hover:text-lc-burg transition font-display">
+                Ver leyenda de alérgenos
+            </button>
+            <p class="mt-5 text-[12px] text-center text-lc-muted italic">
+                <a href="tel:+34616499736" class="inline-flex items-center min-h-11">616 49 97 36</a><br>
+                <a href="../" class="inline-flex items-center min-h-11 underline">← Volver a la web</a>
+            </p>
+        </section>
+
+        <!-- Vista platos -->
+        <section id="view-items" class="hidden fade-in pt-4">
+            <header class="my-6">
+                <div class="ornament mb-3">
+                    <span id="section-title" class="section-title text-base text-center sm:text-2xl text-lc-dark">CATEGORÍA</span>
+                </div>
+                <p id="section-subtitle" class="text-center text-lc-muted italic text-sm hidden"></p>
+            </header>
+
+            <p id="price-header" class="hidden text-center text-xs tracking-[0.3em] uppercase text-lc-muted font-display mb-4">
+            </p>
+
+            <ul id="list-items" class="grid grid-cols-2 gap-3 sm:gap-4 auto-rows-fr"></ul>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETAIL ----------------------------------------------------- -->
+    <div id="detail" class="fixed inset-0 z-50 bg-lc-bg overflow-y-auto">
+        <button onclick="closeDetail()"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-lc-dark text-white text-xl font-bold shadow-lg hover:scale-105 transition flex items-center justify-center"
+            aria-label="Cerrar">✕</button>
+
+        <div class="max-w-md mx-auto px-6 pt-16 pb-12">
+
+            <div class="ornament mb-2">
+                <span class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-accent" id="detail-cat">PLATO</span>
+            </div>
+
+            <h2 id="detail-name" class="font-display text-3xl sm:text-4xl text-lc-dark text-center leading-tight uppercase tracking-wide mb-6">
+            </h2>
+
+            <div id="detail-img-wrap" class="hidden mb-6 rounded-3xl overflow-hidden border-4 border-lc-card shadow-2xl ring-1 ring-lc-dark/10 aspect-[4/3]">
+                <img id="detail-img" src="logo.svg" alt="" class="w-full h-full object-cover"
+                     onerror="this.onerror=null;this.src='logo.svg';">
+            </div>
+
+            <div class="paper rounded-2xl border border-lc-dark/15 shadow-md p-6 sm:p-8 mb-6">
+
+                <div id="detail-prices" class="flex items-end justify-center gap-8 sm:gap-12 mb-6">
+                    <!-- filled dynamically -->
+                </div>
+
+                <div id="detail-ingredients-block" class="hidden text-center">
+                    <h4 class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-muted mb-2">Ingredientes</h4>
+                    <p id="detail-ingredients" class="italic text-lc-dark leading-relaxed text-lg"></p>
+                </div>
+
+                <div id="detail-alergenos-block" class="hidden text-center mt-6">
+                    <h4 class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-muted mb-2">Alérgenos</h4>
+                    <div id="detail-alergenos" class="flex flex-wrap justify-center gap-2"></div>
+                </div>
+
+                <div id="detail-note" class="hidden mt-6 text-center text-sm text-lc-muted italic"></div>
+            </div>
+
+            <button onclick="closeDetail()"
+                class="w-full bg-lc-dark text-white py-4 rounded-full font-display tracking-[0.3em] uppercase text-xs hover:opacity-90 active:scale-95 transition">
+                Regresar a la carta
+            </button>
+
+            <p class="mt-8 text-center font-display text-[11px] tracking-[0.5em] uppercase text-lc-accent/70">· El Gat Negre ·</p>
+        </div>
+    </div>
+
+    <!-- MODAL LEYENDA DE ALÉRGENOS ---------------------------------------- -->
+    <div id="legend" class="fixed inset-0 z-50 bg-lc-bg overflow-y-auto">
+        <button onclick="closeLegend()"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-lc-dark text-white text-xl font-bold shadow-lg hover:scale-105 transition flex items-center justify-center"
+            aria-label="Cerrar">✕</button>
+
+        <div class="max-w-md mx-auto px-6 pt-16 pb-12">
+
+            <div class="ornament mb-2">
+                <span class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-accent">Información</span>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl text-lc-dark text-center leading-tight uppercase tracking-wide mb-8">
+                Alérgenos
+            </h2>
+
+            <div class="paper rounded-2xl border border-lc-dark/15 shadow-md p-6 sm:p-8 mb-6">
+                <ul id="legend-list" class="grid grid-cols-1 gap-3">
+                    <!-- filled dynamically -->
+                </ul>
+            </div>
+
+            <p class="text-[12px] text-center text-lc-muted italic px-2 leading-relaxed mb-8">
+                Estos productos pueden contener sustancias alergénicas; si usted es alérgico consulte con los empleados del establecimiento. Tenemos a su disposición las fichas técnicas de los platos.
+            </p>
+
+            <button onclick="closeLegend()"
+                class="w-full bg-lc-dark text-white py-4 rounded-full font-display tracking-[0.3em] uppercase text-xs hover:opacity-90 active:scale-95 transition">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <!-- DATA + APP ------------------------------------------------------- -->
+    <script>
+        // ---------- DATA ------------------------------------------------
+        // CONTENIDO DE EJEMPLO: pendiente de la carta real del local. Precios orientativos.
+        const categorias = [
+            { id:'Barril', tagline:'Turia tostada de grifo', etiquetas:['Caña','Doble'] },
+            { id:'Tercios', tagline:'Más de diez marcas' },
+            { id:'Quintos', tagline:'El clásico de aquí' },
+            { id:'Vinos y vermut', tagline:'Y nuestro tinto de verano', etiquetas:['Copa','Botella'] },
+            { id:'Cafés', tagline:'Para empezar el día' },
+            { id:'Refrescos', tagline:'Sin alcohol' },
+            { id:'Para picar', tagline:'Con la cerveza' },
+            { id:'Pinchos y tapas frías', tagline:'De la barra' },
+            { id:'Promociones', tagline:'Pregunta en barra' },
+        ];
+
+        const IMG = (slug) => `imagenes/${slug}.webp`;
+
+        // Los 14 alérgenos de declaración obligatoria (Reglamento UE 1169/2011)
+        const ALERGENOS_INFO = {
+            'Gluten':            { icon: '🌾', nombre: 'Gluten' },
+            'Crustáceos':        { icon: '🦐', nombre: 'Crustáceos' },
+            'Huevo':             { icon: '🥚', nombre: 'Huevos' },
+            'Pescado':           { icon: '🐟', nombre: 'Pescado' },
+            'Cacahuetes':        { icon: '🥜', nombre: 'Cacahuetes' },
+            'Soja':              { icon: '🫘', nombre: 'Soja' },
+            'Leche':             { icon: '🥛', nombre: 'Leche y derivados' },
+            'Frutos de cáscara': { icon: '🌰', nombre: 'Frutos de cáscara' },
+            'Apio':              { icon: '🥬', nombre: 'Apio' },
+            'Mostaza':           { icon: '🟡', nombre: 'Mostaza' },
+            'Sésamo':            { icon: '⚪', nombre: 'Granos de sésamo' },
+            'Sulfitos':          { icon: '🍷', nombre: 'Dióxido de azufre y sulfitos' },
+            'Altramuces':        { icon: '🫛', nombre: 'Altramuces' },
+            'Moluscos':          { icon: '🐚', nombre: 'Moluscos' },
+        };
+
+        const platos = [
+            { categoria:'Barril', nombre:'Turia Märzen (tostada)', foto:IMG('grifo-turia'), precioCopa:'1,60 €', precioBotella:'2,60 €', alergenos:['Gluten'] },
+            { categoria:'Barril', nombre:'Clara con limón', precioCopa:'1,60 €', precioBotella:'2,60 €', alergenos:['Gluten'] },
+            { categoria:'Barril', nombre:'Jarra de Turia', foto:IMG('cerveza-noche'), precio:'3,80 €', alergenos:['Gluten'] },
+
+            { categoria:'Tercios', nombre:'Turia Märzen', foto:IMG('tercio-turia-patatas'), precio:'2,30 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Victoria', precio:'2,30 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Mahou Cinco Estrellas', foto:IMG('tercios-mesa'), precio:'2,30 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Águila', precio:'2,30 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Voll-Damm', precio:'2,60 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Sagra (artesana)', precio:'2,90 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Radler', precio:'2,30 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Cerveza 0,0', precio:'2,20 €', alergenos:['Gluten'] },
+            { categoria:'Tercios', nombre:'Cerveza sin gluten', precio:'2,60 €' },
+
+            { categoria:'Quintos', nombre:'Quinto Mahou', precio:'1,40 €', alergenos:['Gluten'] },
+            { categoria:'Quintos', nombre:'Quinto Turia', precio:'1,40 €', alergenos:['Gluten'] },
+            { categoria:'Quintos', nombre:'Cubo de 5 quintos', precio:'6,00 €', ingredientes:'Cinco quintos bien fríos para compartir.', alergenos:['Gluten'] },
+
+            { categoria:'Vinos y vermut', nombre:'Tinto de verano de la casa', foto:IMG('vino-patatas'), precio:'2,80 €', ingredientes:'El que nombran todas las reseñas.', alergenos:['Sulfitos'] },
+            { categoria:'Vinos y vermut', nombre:'Copa de vino tinto', precioCopa:'2,20 €', precioBotella:'12 €', alergenos:['Sulfitos'] },
+            { categoria:'Vinos y vermut', nombre:'Copa de vino blanco', precioCopa:'2,20 €', precioBotella:'12 €', alergenos:['Sulfitos'] },
+            { categoria:'Vinos y vermut', nombre:'Vermut', precio:'2,50 €', alergenos:['Sulfitos'] },
+
+            { categoria:'Cafés', nombre:'Café solo', precio:'1,20 €' },
+            { categoria:'Cafés', nombre:'Cortado', precio:'1,30 €', alergenos:['Leche'] },
+            { categoria:'Cafés', nombre:'Café con leche', precio:'1,50 €', alergenos:['Leche'] },
+            { categoria:'Cafés', nombre:'Carajillo', precio:'1,80 €' },
+            { categoria:'Cafés', nombre:'Cremaet', precio:'2,50 €', ingredientes:'Café con ron, azúcar, canela y corteza de limón, quemado al momento.' },
+            { categoria:'Cafés', nombre:'Infusión', precio:'1,30 €' },
+
+            { categoria:'Refrescos', nombre:'Refresco', precio:'2,00 €' },
+            { categoria:'Refrescos', nombre:'Zumo', precio:'2,00 €' },
+            { categoria:'Refrescos', nombre:'Agua 0,5 l', precio:'1,20 €' },
+            { categoria:'Refrescos', nombre:'Tónica', precio:'2,00 €' },
+
+            { categoria:'Para picar', nombre:'Patatas chips', foto:IMG('tercio-turia-patatas'), precio:'1,50 €', note:'Con cada bebida, siempre algo para picar.' },
+            { categoria:'Para picar', nombre:'Olivas', precio:'1,80 €' },
+            { categoria:'Para picar', nombre:'Altramuces', precio:'1,80 €', alergenos:['Altramuces'] },
+            { categoria:'Para picar', nombre:'Frutos secos', precio:'2,20 €', alergenos:['Frutos de cáscara', 'Cacahuetes'] },
+            { categoria:'Para picar', nombre:'Cacaus del collaret', precio:'1,80 €', alergenos:['Cacahuetes'] },
+
+            { categoria:'Pinchos y tapas frías', nombre:'Pinchos variados de barra', foto:IMG('pinchos-barra'), precio:'1,80 €', alergenos:['Gluten'] },
+            { categoria:'Pinchos y tapas frías', nombre:'Montadito del día', precio:'2,20 €', alergenos:['Gluten'] },
+            { categoria:'Pinchos y tapas frías', nombre:'Tabla de embutido', precio:'8,50 €' },
+            { categoria:'Pinchos y tapas frías', nombre:'Tabla de quesos', precio:'9,00 €', alergenos:['Leche'] },
+            { categoria:'Pinchos y tapas frías', nombre:'Anchoas en salazón', precio:'7,50 €', alergenos:['Pescado'] },
+
+            { categoria:'Promociones', nombre:'Quinto i tapa', foto:IMG('servilleta-logo'), precio:'Consultar', ingredientes:'Un quinto y una tapa a precio cerrado. Días y precio en barra.' },
+            { categoria:'Promociones', nombre:'Festa de la cervesa', precio:'Consultar', ingredientes:'Fines de semana con tercios de Turia, Victoria, Mahou, Águila, Sagra, Radler, 0,0 y sin gluten a precio especial.' },
+            { categoria:'Promociones', nombre:'Catas de cerveza', precio:'Consultar', ingredientes:'Catas guiadas de cervezas. Síguenos en Instagram para las próximas fechas.' },
+
+        ];
+
+        // Assign deterministic ids
+        platos.forEach((p, i) => p.id = i + 1);
+
+        const notes = {
+            'Barril': 'Precios por <strong>caña</strong> y <strong>doble</strong>.',
+            'Vinos y vermut': 'Precios por <strong>copa</strong> y <strong>botella</strong>.',
+            'Promociones': 'Promociones sujetas a disponibilidad. Pregunta en barra.'
+        };
+
+        // ---------- RENDER ---------------------------------------------
+        const $ = (id) => document.getElementById(id);
+        const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+        function alergenoIcon(a) {
+            const base = a.replace(/\s*\(trazas\)/i, '').trim();
+            return (ALERGENOS_INFO[base] && ALERGENOS_INFO[base].icon) || '⚠️';
+        }
+        function alergenoChip(a) {
+            return `<span class="alergeno-chip">${alergenoIcon(a)} ${escapeHtml(a)}</span>`;
+        }
+
+        function renderCategories() {
+            const grid = $('grid-categories');
+            grid.innerHTML = categorias.map((c, i) => `
+                <button onclick="openCategory('${c.id.replace(/'/g, "\\'")}')"
+                    class="category-card rounded-2xl px-3 py-7 flex flex-col items-center justify-center text-center min-h-[9rem] hover:shadow-lg">
+                    <div class="font-display text-[10px] tracking-[0.5em] uppercase text-lc-accent mb-1">${String(i+1).padStart(2,'0')}</div>
+                    <div class="font-display text-[clamp(0.7rem,3.55vw,1.15rem)] sm:text-xl text-lc-dark uppercase tracking-[0.06em] leading-tight">${escapeHtml(c.id)}</div>
+                    <div class="mt-2 font-script text-base text-lc-muted">${escapeHtml(c.tagline)}</div>
+                </button>
+            `).join('');
+        }
+
+        function priceTag(p) {
+            // Compact price label for the dish card (single line)
+            if (p.precioCopa || p.precioBotella) {
+                return `<div class="flex items-baseline justify-center gap-1 text-lc-burg font-display text-xs sm:text-lg">
+                    <span>${escapeHtml(p.precioCopa || '—')}</span>
+                    <span class="text-lc-muted/60 text-xs">/</span>
+                    <span>${escapeHtml(p.precioBotella || '—')}</span>
+                </div>`;
+            }
+            return `<div class="font-display text-sm sm:text-xl text-lc-burg text-center">${escapeHtml(p.precio || '')}</div>`;
+        }
+
+        function openCategory(catId) {
+            const items = platos.filter(p => p.categoria === catId);
+            $('section-title').innerText = catId;
+            $('view-categories').classList.add('hidden');
+            $('view-items').classList.remove('hidden');
+            $('btn-back').classList.remove('hidden');
+            $('header-brand').classList.add('hidden');
+
+            const sub = $('section-subtitle');
+            if (notes[catId]) {
+                sub.innerHTML = notes[catId];
+                sub.classList.remove('hidden');
+            } else {
+                sub.classList.add('hidden');
+                sub.innerHTML = '';
+            }
+
+            const etiquetas = categorias.find(c => c.id === catId).etiquetas;
+            $('price-header').textContent = etiquetas?.join(' · ') || '';
+            $('price-header').classList.toggle('hidden', !etiquetas);
+
+            const list = $('list-items');
+            list.innerHTML = items.map(p => `
+                <li class="h-full">
+                    <button onclick="openDetail(${p.id})"
+                        class="dish-card h-full w-full text-left bg-lc-card border border-lc-dark/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-lc-accent/60 active:scale-[0.98] transition flex flex-col">
+                        <div class="relative w-full aspect-[4/3] overflow-hidden bg-lc-bg shrink-0">
+                            <img src="${escapeHtml(p.foto || 'logo.svg')}" alt="${escapeHtml(p.nombre)}" loading="lazy"
+                                 class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                                 onerror="this.onerror=null;this.style.opacity=0.15;this.alt='';this.src='logo.svg';this.classList.remove('object-cover');this.classList.add('object-contain','p-6');">
+                        </div>
+                        <div class="p-3 sm:p-4 flex-1 flex flex-col items-center text-center gap-2 justify-between">
+                            <h3 class="font-body font-semibold text-sm sm:text-lg text-lc-dark leading-tight min-h-[2.6rem] flex items-center justify-center">${escapeHtml(p.nombre)}</h3>
+                            <div class="w-full min-h-[3rem] flex items-center justify-center">${priceTag(p)}</div>
+                        </div>
+                    </button>
+                </li>
+            `).join('') || '<li class="col-span-2 text-center italic text-lc-muted py-10">Próximamente.</li>';
+
+            history.pushState({ view: 'items', cat: catId }, '');
+            window.scrollTo({top: 0, behavior: 'instant'});
+        }
+
+        function showCategories() {
+            $('view-items').classList.add('hidden');
+            $('view-categories').classList.remove('hidden');
+            $('btn-back').classList.add('hidden');
+            $('header-brand').classList.remove('hidden');
+            window.scrollTo({top: 0, behavior: 'instant'});
+        }
+
+        function openDetail(id) {
+            const p = platos.find(x => x.id === id);
+            if (!p) return;
+            $('detail-cat').innerText = p.categoria;
+            $('detail-name').innerText = p.nombre;
+            const imgWrap = $('detail-img-wrap');
+            const imgEl = $('detail-img');
+            imgEl.src = p.foto || 'logo.svg';
+            imgEl.alt = p.foto ? p.nombre : '';
+            imgWrap.classList.remove('hidden');
+
+            const etiquetas = categorias.find(c => c.id === p.categoria).etiquetas;
+            const priceBlocks = [];
+            if (p.precioCopa || p.precioBotella) {
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">${etiquetas[0]}</div><div class="font-display text-xl sm:text-3xl text-lc-burg">${escapeHtml(p.precioCopa || '—')}</div></div>`);
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">${etiquetas[1]}</div><div class="font-display text-xl sm:text-3xl text-lc-burg">${escapeHtml(p.precioBotella || '—')}</div></div>`);
+            } else {
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">Precio</div><div class="font-display text-2xl sm:text-4xl text-lc-burg">${escapeHtml(p.precio || '—')}</div></div>`);
+            }
+            $('detail-prices').innerHTML = priceBlocks.join('');
+
+            if (p.ingredientes) {
+                $('detail-ingredients').innerText = p.ingredientes;
+                $('detail-ingredients-block').classList.remove('hidden');
+            } else {
+                $('detail-ingredients-block').classList.add('hidden');
+            }
+
+            if (p.alergenos && p.alergenos.length) {
+                $('detail-alergenos').innerHTML = p.alergenos.map(alergenoChip).join('');
+                $('detail-alergenos-block').classList.remove('hidden');
+            } else {
+                $('detail-alergenos-block').classList.add('hidden');
+            }
+
+            const note = $('detail-note');
+            if (p.note) {
+                note.innerText = p.note;
+                note.classList.remove('hidden');
+            } else {
+                note.classList.add('hidden');
+            }
+
+            const m = $('detail');
+            m.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ view: 'detail' }, '');
+        }
+
+        function closeDetail() {
+            $('detail').classList.remove('open');
+            document.body.style.overflow = '';
+            if (history.state && history.state.view === 'detail') history.back();
+        }
+
+        function renderLegend() {
+            const ul = $('legend-list');
+            ul.innerHTML = Object.values(ALERGENOS_INFO).map(info => `
+                <li class="flex items-center gap-3">
+                    <span class="text-2xl w-8 text-center shrink-0">${info.icon}</span>
+                    <span class="font-body text-lc-dark text-lg">${info.nombre}</span>
+                </li>
+            `).join('');
+        }
+
+        function openLegend() {
+            renderLegend();
+            $('legend').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ view: 'legend' }, '');
+        }
+
+        function closeLegend() {
+            $('legend').classList.remove('open');
+            document.body.style.overflow = '';
+            if (history.state && history.state.view === 'legend') history.back();
+        }
+
+        function goBack() {
+            history.back();
+        }
+
+        window.addEventListener('popstate', () => {
+            const detailOpen = $('detail').classList.contains('open');
+            const legendOpen = $('legend').classList.contains('open');
+            if (detailOpen) {
+                $('detail').classList.remove('open');
+                document.body.style.overflow = '';
+                return;
+            }
+            if (legendOpen) {
+                $('legend').classList.remove('open');
+                document.body.style.overflow = '';
+                return;
+            }
+            if (!$('view-items').classList.contains('hidden')) {
+                showCategories();
+            }
+        });
+
+        renderCategories();
+    </script>
+</body>
+</html>
